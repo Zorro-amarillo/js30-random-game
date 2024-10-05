@@ -1,1 +1,100 @@
-/*# sourceMappingURL=style.css.map */
+* {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+.html {
+  font-size: 62.6%;
+}
+
+.main {
+  height: calc(100vh - 90px);
+  min-height: 550px;
+  background-image: -webkit-gradient(linear, left top, left bottom, from(rgba(255, 255, 255, 0.45))), url("../../assets/images/background.jpg");
+  background-image: linear-gradient(rgba(255, 255, 255, 0.45)), url("../../assets/images/background.jpg");
+  background-size: cover;
+  background-position-y: bottom;
+  background-repeat: no-repeat;
+}
+.main .container {
+  position: relative;
+  max-width: 1920px;
+  height: 100%;
+  overflow: hidden;
+}
+.main .container .balloon {
+  position: absolute;
+  bottom: 246px;
+  right: 200%;
+  width: 134px;
+  height: 276px;
+  background-image: url("../../assets/images/balloon-pink.png");
+  -webkit-transition: 0.3s;
+  transition: 0.3s;
+  -webkit-animation: fly 4s infinite linear;
+          animation: fly 4s infinite linear;
+}
+.main .container .balloon_hidden {
+  opacity: 0;
+  scale: 0;
+}
+.main .container .unicorn {
+  position: absolute;
+  bottom: 0;
+  width: 283px;
+  height: 246px;
+  background-image: url("../../assets/images/unicorn.png");
+  -webkit-transform: scaleX(-1);
+          transform: scaleX(-1);
+  -webkit-transition: 0.3s;
+  transition: 0.3s;
+}
+.main .container .unicorn_jump {
+  -webkit-animation: jump 0.7s linear;
+          animation: jump 0.7s linear;
+}
+
+@-webkit-keyframes fly {
+  0% {
+    right: 0;
+  }
+  100% {
+    right: calc(100% + 134px);
+  }
+}
+
+@keyframes fly {
+  0% {
+    right: 0;
+  }
+  100% {
+    right: calc(100% + 134px);
+  }
+}
+@-webkit-keyframes jump {
+  0% {
+    bottom: 0;
+  }
+  50% {
+    bottom: 150px;
+  }
+  100% {
+    bottom: 0;
+  }
+}
+@keyframes jump {
+  0% {
+    bottom: 0;
+  }
+  50% {
+    bottom: 150px;
+  }
+  100% {
+    bottom: 0;
+  }
+}
+.footer {
+  height: 90px;
+  width: 100%;
+  background-color: rgba(46, 120, 0, 0.75);
+}/*# sourceMappingURL=style.css.map */
