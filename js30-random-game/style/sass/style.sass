@@ -6,17 +6,42 @@
 
 .main
     height: calc( 100vh - 90px )
-    min-height: 550px
+    min-height: 600px
     background-image: linear-gradient(rgba(255, 255, 255, 0.45)), url("../../assets/images/background.jpg")
     background-size: cover
     background-position-y: bottom
     background-repeat: no-repeat
+    font-size: 2rem
 
     .container
         position: relative
+        display: flex
+        justify-content: space-between
         max-width: 1920px
         height: 100%
+        padding: 20px
         overflow: hidden
+
+        .balloons-num
+            display: flex
+            justify-content: center
+            align-items: center
+            gap: 10px
+            min-width: 82px
+            width: auto
+            height: 50px
+            padding: 10px
+            background-color: rgba(255, 255, 255, 0.7)
+            border-radius: 9px
+            text-align: right
+
+            .balloon-img
+                height: 100%
+                width: 20px
+                background-image: url("../../assets/images/balloon-pink.png")
+                background-size: contain
+                background-repeat: no-repeat
+                background-position: center
 
         .balloon
             position: absolute
@@ -29,7 +54,6 @@
             animation: fly 4s infinite linear
 
             &_hidden
-                // transition: .3s
                 opacity: 0
                 scale: 0
 
