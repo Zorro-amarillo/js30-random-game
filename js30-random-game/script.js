@@ -4,9 +4,11 @@
 
 const balloon = document.querySelector('.balloon'),
     unicorn = document.querySelector('.unicorn'),
-    mainContainer = document.querySelector('body > div.main.game > div.container');
+    mainContainer = document.querySelector('body > div.main.game > div.container'),
+    timer = document.querySelector('.timer');
 
-let balloonsNum = 0;
+let balloonsNum = 0,
+    gameTimeLeft = 60;
 
 // Actions
 
@@ -38,7 +40,7 @@ function popBalloon() {
     }
 }
 
-const intervalId = setInterval(popBalloon, 10);
+const balloonCatchInterval = setInterval(popBalloon, 10);
 
 // Balloons Count
 
@@ -71,3 +73,34 @@ observer.observe(balloon, {
     attributeFilter: ['class'],
     attributeOldValue: true
 });
+
+// Game Timer
+
+const timeCountInterval = setInterval(() => {
+    countTime();
+}, 1000);
+
+function countTime() {
+    gameTimeLeft -= 1;
+
+    if (gameTimeLeft < 0) {
+        gameTimeLeft = 0;
+        clearInterval(timeCountInterval);
+        clearInterval(balloonCatchInterval);
+
+        alert(`Time's up`);
+    }
+
+    showTime(gameTimeLeft);
+
+    function showTime(num) {
+        let seconds = num % 60;
+
+        if (seconds < 10) {
+            seconds = `0${num % 60}`;
+        }
+
+        timer.textContent = `${Math.trunc(num / 60)}:${seconds}`;
+    }
+}
+
