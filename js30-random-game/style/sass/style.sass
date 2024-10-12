@@ -32,7 +32,7 @@
             padding: 10px
             background-color: rgba(255, 255, 255, 0.7)
             border-radius: 9px
-            color: #000000
+            color: #82AEE3
 
         .balloons-num
             display: flex
@@ -46,6 +46,7 @@
             background-color: rgba(255, 255, 255, 0.7)
             border-radius: 9px
             text-align: right
+            color: #82AEE3
 
             .balloon-img
                 height: 100%
@@ -99,3 +100,120 @@
     height: 90px
     width: 100%
     background-color: rgba(46, 120, 0, 0.75)
+
+.modal
+    position: fixed
+    display: flex
+    justify-content: center
+    align-items: center
+    width: 100%
+    height: 100%
+    background-color: rgba(0, 0, 0, 0.8)
+    backdrop-filter: blur(3px)
+    z-index: 1
+    transition: .3s
+
+    .game-result
+        display: flex
+        flex-direction: column
+        justify-content: center
+        align-items: center
+        text-align: center
+        gap: 20px
+        width: 40%
+        height: auto
+        min-height: 300px
+        background-color: rgba(255, 255, 255, 0.9)
+        color: #82AEE3
+        border-radius: 9px
+        font-size: 2rem
+        transition: .3s
+
+    .records-table
+        display: flex
+        flex-direction: column
+        justify-content: center
+        align-items: center
+        gap: 20px
+        width: 40%
+        height: auto
+        min-height: 300px
+        padding: 20px
+        background-color: rgba(255, 255, 255, 0.9)
+        color: #82AEE3
+        border-radius: 9px
+        font-size: 2rem
+        transition: .3s
+
+        &__inner
+            display: flex
+            justify-content: center
+            gap: 20px
+
+        &__clear-btn
+            display: flex
+            justify-content: center
+            align-items: center
+            height: 50px
+            padding: 15px
+            background-color: #a2ebff
+            color: #82AEE3
+            border-radius: 9px
+            cursor: pointer
+
+.play-again-btn,
+.records-btn
+    display: flex
+    justify-content: center
+    align-items: center
+    width: auto
+    height: 50px
+    padding: 15px
+    background-color: #a2ebff
+    color: #82AEE3
+    border-radius: 9px
+    cursor: pointer
+    transition: .3s
+
+.start-screen__bg
+    background: linear-gradient(rgba(255, 255, 255, 0.3)), url("../../assets/images/start-screen-bg.png")
+    background-repeat: repeat
+
+    .start-screen__wrap
+        display: flex
+        justify-content: center
+        align-items: center
+        width: 100%
+        height: 100%
+        // backdrop-filter: blur(1px)
+
+.start-screen
+    display: flex
+    flex-direction: column
+    justify-content: center
+    align-items: center
+    gap: 20px
+    width: 40%
+    height: fit-content
+    min-height: 300px
+    padding: 20px
+    background-color: rgba(255, 255, 255, 0.9)
+    border-radius: 9px
+    font-size: 2rem
+    transition: .3s
+
+    &__new-game-btn
+        display: flex
+        align-items: center
+        width: auto
+        height: 50px
+        padding: 15px
+        background-color: #a2ebff
+        color: #82AEE3
+        border-radius: 9px
+        cursor: pointer
+        transition: .3s
+
+    .records-btn
+        background-color: #a2ebff
+        color: #82AEE3
