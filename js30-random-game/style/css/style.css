@@ -256,6 +256,16 @@
   -webkit-transition: 0.3s;
   transition: 0.3s;
 }
+.modal .records-table__clear-btn:hover {
+  color: #FFFFFF;
+  background-color: #82AEE3;
+}
+@media (hover: none) {
+  .modal .records-table__clear-btn:hover {
+    background-color: #a2ebff;
+    color: #82AEE3;
+  }
+}
 .modal .records-table__start-screen-btn {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -276,6 +286,16 @@
   cursor: pointer;
   -webkit-transition: 0.3s;
   transition: 0.3s;
+}
+.modal .records-table__start-screen-btn:hover {
+  color: #FFFFFF;
+  background-color: #82AEE3;
+}
+@media (hover: none) {
+  .modal .records-table__start-screen-btn:hover {
+    background-color: #a2ebff;
+    color: #82AEE3;
+  }
 }
 
 .play-again-btn,
@@ -300,6 +320,20 @@
   cursor: pointer;
   -webkit-transition: 0.3s;
   transition: 0.3s;
+}
+.play-again-btn:hover,
+.records-btn:hover,
+.main-menu-btn:hover {
+  color: #FFFFFF;
+  background-color: #82AEE3;
+}
+@media (hover: none) {
+  .play-again-btn:hover,
+  .records-btn:hover,
+  .main-menu-btn:hover {
+    background-color: #a2ebff;
+    color: #82AEE3;
+  }
 }
 
 .start-screen__bg {
@@ -368,4 +402,14 @@
   cursor: pointer;
   -webkit-transition: 0.3s;
   transition: 0.3s;
+}
+.start-screen__new-game-btn:hover {
+  color: #FFFFFF;
+  background-color: #82AEE3;
+}
+@media (hover: none) {
+  .start-screen__new-game-btn:hover {
+    background-color: #a2ebff;
+    color: #82AEE3;
+  }
 }/*# sourceMappingURL=style.css.map */
