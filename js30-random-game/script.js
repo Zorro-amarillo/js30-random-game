@@ -10,6 +10,7 @@ const balloon = document.querySelector('.balloon'),
 let modalBg,
     recordsBtn,
     playAgainBtn,
+    mainMenuBtn,
     balloonCatchInterval,
     timeCountInterval,
     balloonsNum = 0,
@@ -176,9 +177,10 @@ function showGameResult() {
     `Time's up. 🥺<br>Your Result: ${balloonsNum} balloons`;
 
     showPlayAgainBtn();
+    showMainMenuBtn();
 
     modalBg.append(gameResult);
-    gameResult.append(playAgainBtn, recordsBtn);
+    gameResult.append(playAgainBtn, recordsBtn, mainMenuBtn);
 }
 
 function resetGameResult() {
@@ -224,8 +226,6 @@ function showRecordsTable() {
     const recordsTable = document.createElement('div'),
         recordsTableInner = document.createElement('div'),
         startScreenBtn = document.createElement('div');
-
-    let mainMenuBtn;
 
     recordsTable.classList.add('records-table');
     recordsTableInner.classList.add('records-table__inner');
@@ -288,16 +288,6 @@ function showRecordsTable() {
             clearSavedResults();
         });
     }
-
-    function showMainMenuBtn() {
-        mainMenuBtn = document.createElement('div');
-        mainMenuBtn.classList.add('main-menu-btn');
-        mainMenuBtn.textContent = 'Main Menu';
-
-        mainMenuBtn.addEventListener('click', () => {
-            location.reload();
-        });
-    }
 }
 
 // Main Buttons
@@ -323,5 +313,15 @@ function showPlayAgainBtn() {
         resetGameResult();
         showTime(gameTimeLeft);
         balloon.style.webkitAnimationName = 'fly';
+    });
+}
+
+function showMainMenuBtn() {
+    mainMenuBtn = document.createElement('div');
+    mainMenuBtn.classList.add('main-menu-btn');
+    mainMenuBtn.textContent = 'Main Menu';
+
+    mainMenuBtn.addEventListener('click', () => {
+        location.reload();
     });
 }
