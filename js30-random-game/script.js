@@ -9,11 +9,12 @@ const balloon = document.querySelector('.balloon'),
 
 let modalBg,
     recordsBtn,
+    playAgainBtn,
     balloonCatchInterval,
     timeCountInterval,
     balloonsNum = 0,
     gameTimeLeft = 10,
-    savedResults = JSON.parse(window.localStorage.getItem('game-results'));
+    savedResults;
 
 // Start Screen
 
@@ -32,7 +33,7 @@ function showStartScreen() {
     startScreenWrap.classList.add('start-screen__wrap');
     newGameBtn.classList.add('start-screen__new-game-btn');
 
-    newGameBtn.textContent = 'Start New Game';
+    newGameBtn.textContent = 'Play Game';
 
     modalBg.append(startScreenWrap);
     startScreenWrap.append(startScreen);
@@ -128,6 +129,7 @@ function countTime() {
         clearInterval(balloonCatchInterval);
         balloon.style.webkitAnimationName = 'none';
         showGameResult();
+        saveGameResult('user', balloonsNum);
     }
 
     showTime(gameTimeLeft);
@@ -165,28 +167,18 @@ function hideModal() {
 // Current Game Result
 
 function showGameResult() {
-    const gameResult = document.createElement('div'),
-        playAgainBtn = document.createElement('div');
+    const gameResult = document.createElement('div');
 
     showModal();
 
     gameResult.classList.add('game-result');
-    playAgainBtn.classList.add('play-again-btn');
+    gameResult.innerHTML = balloonsNum === 1 ? `Time's up. 🥺<br>Your Result: ${balloonsNum} balloon` :
+    `Time's up. 🥺<br>Your Result: ${balloonsNum} balloons`;
 
-    gameResult.innerHTML = balloonsNum === 1 ? `Time's up. 🥺<br>Your Result: ${balloonsNum} Balloon` :
-    `Time's up. 🥺<br>Your Result: ${balloonsNum} Balloons`;
-    playAgainBtn.textContent = 'Play Again';
+    showPlayAgainBtn();
 
     modalBg.append(gameResult);
     gameResult.append(playAgainBtn, recordsBtn);
-
-    playAgainBtn.addEventListener('click', () => {
-        saveGameResult('name', balloonsNum);
-        hideModal();
-        resetGameResult();
-        showTime(gameTimeLeft);
-        balloon.style.webkitAnimationName = 'fly';
-    });
 }
 
 function resetGameResult() {
@@ -202,6 +194,7 @@ function resetGameResult() {
 // Local Storage
 
 function saveGameResult(name, result) {
+    savedResults = JSON.parse(window.localStorage.getItem('game-results'));
 
     if (!savedResults) {
         savedResults = [];
@@ -213,7 +206,6 @@ function saveGameResult(name, result) {
     if (savedResults.length > 10) {
         savedResults = savedResults.slice(0, 10);
     }
-    console.log(savedResults);
 
     window.localStorage.setItem('game-results', JSON.stringify(savedResults));
 
@@ -223,16 +215,19 @@ function saveGameResult(name, result) {
 function clearSavedResults() {
     window.localStorage.removeItem('game-results');
     document.querySelector('.records-table__inner').textContent = 'No Records Found';
+    savedResults = null;
 }
 
 // Records Table
 
 function showRecordsTable() {
     const recordsTable = document.createElement('div'),
-        recordsTableInner = document.createElement('div');
+        recordsTableInner = document.createElement('div'),
+        startScreenBtn = document.createElement('div');
 
     recordsTable.classList.add('records-table');
     recordsTableInner.classList.add('records-table__inner');
+    startScreenBtn.classList.add('records-table__start-screen-btn');
 
     showModal();
     modalBg.append(recordsTable);
@@ -245,22 +240,33 @@ function showRecordsTable() {
         recordsTableInner.append(recordsColumn);
     }
 
+    savedResults = JSON.parse(window.localStorage.getItem('game-results'));
+
     if (savedResults) {
         for (let i = 0; i < savedResults.length; i++) {
             showRecordsItem(i);
         }
+    } else if (!savedResults) {
+        recordsTableInner.textContent = 'No Records Found';
     }
 
     showClearRecordsBtn();
+    showPlayAgainBtn();
+    recordsTable.append(playAgainBtn);
+
+    startScreenBtn.addEventListener('click', hideModal);
 
     function showRecordsItem(index) {
         const recordIndex = document.createElement('div'),
             recordName = document.createElement('div'),
             recordNum = document.createElement('div');
 
-        recordIndex.textContent = index + 1;
-        recordName.textContent = savedResults[index]['name'];
-        recordNum.textContent = savedResults[index]['result'];
+        let recordNumText = savedResults[index]['result'] === 1 ? `${savedResults[index]['result']} balloon` :
+            `${savedResults[index]['result']} balloons`;
+
+        recordIndex.textContent = `${index + 1}.`;
+        recordName.textContent = `${savedResults[index]['name']}:`;
+        recordNum.textContent = recordNumText;
 
         document.querySelectorAll('.records-table__column')[0].append(recordIndex);
         document.querySelectorAll('.records-table__column')[1].append(recordName);
@@ -281,15 +287,28 @@ function showRecordsTable() {
     }
 }
 
+// Main Buttons
+
 function showRecordsBtn() {
     recordsBtn = document.createElement('div');
     recordsBtn.classList.add('records-btn');
-    recordsBtn.textContent = 'Show Game Records';
+    recordsBtn.textContent = 'TOP 10 Scores';
 
     recordsBtn.addEventListener('click', () => {
-        saveGameResult('name', balloonsNum);
         document.querySelectorAll('.modal')[0].remove();
         showRecordsTable();
     });
+}
 
+function showPlayAgainBtn() {
+    playAgainBtn = document.createElement('div');
+    playAgainBtn.classList.add('play-again-btn');
+    playAgainBtn.textContent = 'Play Game';
+
+    playAgainBtn.addEventListener('click', () => {
+        hideModal();
+        resetGameResult();
+        showTime(gameTimeLeft);
+        balloon.style.webkitAnimationName = 'fly';
+    });
 }
