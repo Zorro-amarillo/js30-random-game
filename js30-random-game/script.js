@@ -225,6 +225,8 @@ function showRecordsTable() {
         recordsTableInner = document.createElement('div'),
         startScreenBtn = document.createElement('div');
 
+    let mainMenuBtn;
+
     recordsTable.classList.add('records-table');
     recordsTableInner.classList.add('records-table__inner');
     startScreenBtn.classList.add('records-table__start-screen-btn');
@@ -252,7 +254,8 @@ function showRecordsTable() {
 
     showClearRecordsBtn();
     showPlayAgainBtn();
-    recordsTable.append(playAgainBtn);
+    showMainMenuBtn();
+    recordsTable.append(playAgainBtn, mainMenuBtn);
 
     startScreenBtn.addEventListener('click', hideModal);
 
@@ -283,6 +286,16 @@ function showRecordsTable() {
 
         clearBtn.addEventListener('click', () => {
             clearSavedResults();
+        });
+    }
+
+    function showMainMenuBtn() {
+        mainMenuBtn = document.createElement('div');
+        mainMenuBtn.classList.add('main-menu-btn');
+        mainMenuBtn.textContent = 'Main Menu';
+
+        mainMenuBtn.addEventListener('click', () => {
+            location.reload();
         });
     }
 }

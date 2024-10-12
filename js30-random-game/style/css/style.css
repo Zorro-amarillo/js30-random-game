@@ -256,6 +256,27 @@
   -webkit-transition: 0.3s;
   transition: 0.3s;
 }
+.modal .records-table .main-menu-btn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: auto;
+  min-width: 260px;
+  height: 50px;
+  padding: 15px;
+  background-color: #a2ebff;
+  color: #82AEE3;
+  border-radius: 9px;
+  cursor: pointer;
+  -webkit-transition: 0.3s;
+  transition: 0.3s;
+}
 
 .play-again-btn,
 .records-btn {
@@ -269,6 +290,7 @@
       -ms-flex-align: center;
           align-items: center;
   width: auto;
+  min-width: 260px;
   height: 50px;
   padding: 15px;
   background-color: #a2ebff;
@@ -329,9 +351,13 @@
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
+  min-width: 260px;
   width: auto;
   height: 50px;
   padding: 15px;
