@@ -10,7 +10,13 @@ const balloon = document.querySelector('.balloon'),
 
 const mainAudio = 'assets/audio/Sakura-Girl-Motivation-chosic.com_.mp3',
     unicornJump = 'assets/audio/unicorn-jump.mp3',
-    gameOver = 'assets/audio/game-over.mp3';
+    balloonCatch = 'assets/audio/Voicy_Gorilla-Tag-Game-End-Tag.mp3',
+    gameOver = 'assets/audio/game-over.mp3',
+    menuAudio = 'assets/audio/Monkeys-Spinning-Monkeys(chosic.com).mp3';
+
+const mainMusic = new Audio(),
+    jumpSound = new Audio(),
+    catchSound = new Audio();
 
 let modalBg,
     recordsBtn,
@@ -74,7 +80,11 @@ document.addEventListener('keydown', jump);
 
 function jump() {
     unicorn.classList.add('unicorn_jump');
-    playAudio(sound, unicornJump);
+    console.log('jump');
+
+    if (jumpSound.paused && catchSound.paused) {
+        playAudio(jumpSound, unicornJump);
+    }
 
     setTimeout(() => {
         unicorn.classList.remove('unicorn_jump');
@@ -120,6 +130,7 @@ const observer = new MutationObserver(mutationList => {
 
         if (prevClass === 'balloon' && currentClass !== prevClass) {
             countBalloons();
+            playAudio(catchSound, balloonCatch);
             showBalloons();
         }
     });
@@ -315,6 +326,7 @@ function showRecordsBtn() {
     recordsBtn.addEventListener('click', () => {
         document.querySelectorAll('.modal')[0].remove();
         showRecordsTable();
+        playAudio(mainMusic, menuAudio, true);
     });
 }
 
@@ -344,9 +356,6 @@ function showMainMenuBtn() {
 }
 
 // Sounds
-
-const mainMusic = new Audio(),
-    sound = new Audio();
 
 function playAudio(music, path, repeat = false) {
     music.src = path;
