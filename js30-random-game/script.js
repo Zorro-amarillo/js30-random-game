@@ -8,6 +8,10 @@ const balloon = document.querySelector('.balloon'),
     timer = document.querySelector('.timer'),
     footer = document.querySelector('.footer');
 
+const mainAudio = 'assets/audio/Sakura-Girl-Motivation-chosic.com_.mp3',
+    unicornJump = 'assets/audio/unicorn-jump.mp3',
+    gameOver = 'assets/audio/game-over.mp3';
+
 let modalBg,
     recordsBtn,
     playAgainBtn,
@@ -55,6 +59,8 @@ function showStartScreen() {
         hideModal();
         balloon.style.webkitAnimationName = 'fly';
 
+        playAudio(mainMusic, mainAudio, true);
+
         balloonCatchInterval = setInterval(popBalloon, 10);
         timeCountInterval = setInterval(() => {
             countTime();
@@ -68,6 +74,7 @@ document.addEventListener('keydown', jump);
 
 function jump() {
     unicorn.classList.add('unicorn_jump');
+    playAudio(sound, unicornJump);
 
     setTimeout(() => {
         unicorn.classList.remove('unicorn_jump');
@@ -134,6 +141,8 @@ function countTime() {
         clearInterval(timeCountInterval);
         clearInterval(balloonCatchInterval);
         balloon.style.webkitAnimationName = 'none';
+        stopAudio(mainAudio);
+        playAudio(mainMusic, gameOver);
         showGameResult();
         saveGameResult('user', balloonsNum);
         footer.classList.add('footer_visible');
@@ -318,6 +327,7 @@ function showPlayAgainBtn() {
         hideModal();
         resetGameResult();
         showTime(gameTimeLeft);
+        playAudio(mainMusic, mainAudio, true);
         footer.classList.remove('footer_visible');
         balloon.style.webkitAnimationName = 'fly';
     });
@@ -331,4 +341,20 @@ function showMainMenuBtn() {
     mainMenuBtn.addEventListener('click', () => {
         location.reload();
     });
+}
+
+// Sounds
+
+const mainMusic = new Audio(),
+    sound = new Audio();
+
+function playAudio(music, path, repeat = false) {
+    music.src = path;
+    music.loop = repeat;
+    music.play();
+}
+
+function stopAudio(path) {
+    mainMusic.src = path;
+    mainMusic.pause();
 }
