@@ -80,7 +80,6 @@ document.addEventListener('keydown', jump);
 
 function jump() {
     unicorn.classList.add('unicorn_jump');
-    console.log('jump');
 
     if (jumpSound.paused && catchSound.paused) {
         playAudio(jumpSound, unicornJump);
@@ -178,7 +177,6 @@ function showModal() {
     modalBg = document.createElement('div');
     modalBg.classList.add('modal');
     document.querySelector('.main.game').before(modalBg);
-    document.body.style.overflow = 'hidden';
 }
 
 function hideModal() {
