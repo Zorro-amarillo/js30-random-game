@@ -5,7 +5,8 @@
 const balloon = document.querySelector('.balloon'),
     unicorn = document.querySelector('.unicorn'),
     mainContainer = document.querySelector('body > div.main.game > div.container'),
-    timer = document.querySelector('.timer');
+    timer = document.querySelector('.timer'),
+    footer = document.querySelector('.footer');
 
 let modalBg,
     recordsBtn,
@@ -45,7 +46,11 @@ function showStartScreen() {
     showRecordsBtn();
     startScreen.append(recordsBtn);
 
+    footer.classList.add('footer_visible');
+
     function startNewGame() {
+        footer.classList.remove('footer_visible');
+
         showTime(gameTimeLeft);
         hideModal();
         balloon.style.webkitAnimationName = 'fly';
@@ -131,6 +136,7 @@ function countTime() {
         balloon.style.webkitAnimationName = 'none';
         showGameResult();
         saveGameResult('user', balloonsNum);
+        footer.classList.add('footer_visible');
     }
 
     showTime(gameTimeLeft);
@@ -312,6 +318,7 @@ function showPlayAgainBtn() {
         hideModal();
         resetGameResult();
         showTime(gameTimeLeft);
+        footer.classList.remove('footer_visible');
         balloon.style.webkitAnimationName = 'fly';
     });
 }

@@ -151,6 +151,13 @@
   height: 90px;
   width: 100%;
   background-color: rgba(46, 120, 0, 0.75);
+  -webkit-transition: 0.3s;
+  transition: 0.3s;
+}
+.footer_visible {
+  position: relative;
+  background-color: #a2ebff;
+  z-index: 3;
 }
 
 .modal {
