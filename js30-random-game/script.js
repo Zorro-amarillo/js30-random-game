@@ -25,7 +25,7 @@ let modalBg,
     balloonCatchInterval,
     timeCountInterval,
     balloonsNum = 0,
-    gameTimeLeft = 10,
+    gameTimeLeft = 60,
     savedResults;
 
 // Start Screen
@@ -212,7 +212,7 @@ function resetGameResult() {
     timeCountInterval = setInterval(() => {
         countTime();
     }, 1000);
-    gameTimeLeft = 10;
+    gameTimeLeft = 60;
     balloonsNum = 0;
     showBalloons();
 }
